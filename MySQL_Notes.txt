@@ -1,0 +1,109 @@
+Database
+---------------
+It is an Organized Collection of Data. So it can be easily access, Modify and Insert.
+
+Notebook ---> Store Small Data.
+Excel    ---> Store More Data.
+DB       ---> Store Huge Data Used by Applications.
+
+There are two types of Database.
+* RDBMS
+* DBMS
+
+1. RDBMS ---> Relational Database Management System.
+------------------------------------------------------------
+>> The data will be stored in the form of Tables (Rows & Columns).
+>> SQL is needed to work with RDBMS.
+>> Ex : MySQL, Oracle, PostgreSQL.....
+
+2. DBMS or NoSQL
+------------------------------------------------------------
+>> The Data will be stored in the form of Docs(BSON, Objects).
+>> SQL is not needed.
+>> Ex : MongoDB, MariaDB.....
+
+SQL ---> Structured Query Language.
+------------------------------------------------------------
+Syntax
+>> It is Case-Insensitive. (A=a).
+EX : SELECT * FROM TABLE tbname;
+              or
+     select * from table tbname;
+              or
+     SeLEcT * fRoM TaBle tbname;
+>> Every Query should end with ;       
+
+Database(Schema) ---> We can create many tables (Table1, Table2,.....) ---> Add Data in Row & Columns.
+
+Datatypes
+-------------------------------------------------------------
+There are 4 sets of Datatypes
+1. Numeric
+---------------
+* INT    ---> Integer (Whole Numbers).
+* BIGINT ---> Large Whole Numbers.
+* FLOAT  ---> Decimal Numbers.
+* DOUBLE ---> Large Decimal Numbers.
+
+2. String
+---------------
+* CHAR(n)    ---> Fixed Lenght Char String.
+  Ex : CHAR(5) ---> "SAGAR" (Correct)
+       CHAR(5) ---> "CHOWDARY" (Wrong) ---> Because it exceeds the given CHAR lenght.
+       CHAR(5) ---> "Hi" (Wrong) ---> Because it is less then the given CHAR lenght.
+       
+* VARCHAR(n) ---> Variable Lenght & Char String.
+  Ex : VARCHAR(5) ---> "SAGAR" --> "HI" --> "HOW" (Correct)
+       VARCHAR(5) ---> "CHOWDARY" (Wrong) ---> Because it exceeds the given lenght.
+
+* TEXT ---> paragraph
+
+3. Boolean ---> (1 or 0) ---> 1(TRUE) 0(FALSE)
+
+4. Date and Time 
+--------------------
+DATE ---> "yyyy-mm-dd"
+TIME ---> "HH:MM:SS"
+DATETIME ---> both
+
+
+Contraints
+-------------------------------------------------------------
+>> It is an set of rule we can apply to a column to ensure the data integrity.
+
+>> EX :    NAME      |  AGE(age>=18)
+         ------------|----------------
+           Sagar     |     23           ---> MySQL accepts this.
+           Chowdary  |     17           ---> MySQL won't accepts this because the given age is not according to the rule. 
+
+>> To add that rule we need constraint.
+
+PRIMARY KEY
+-------------------------------------------------------------
+>> It is used to identify each rows uniquely. Values must be UNIQUE and NOT NULL. We can create Only one PRIMARY KEY column in a table.
+
+ >> EX :  ------------------------------
+          | ID(PK) |  NAME     |  AGE  |
+          |--------|-----------|-------|    *If i want to change the 2nd sagar age we use PRIMARY KEY column.
+          |   1    | Sagar     |  23   | --->  Update age of ID=3
+          |   2    | Chowdary  |  17   |       
+          |   3    | Sagar     |  25   |
+          ------------------------------
+
+Queries 
+-------------------------------------------------------------
+To Create a Database ---> CREATE DATABASE dbname;
+To Create a Table    ---> CREATE TABLE tbname (col1 datatype constraint, col2 datatype constrain, ... )
+
+EX. Table creation
+-------------------------------------------------------------
+CREATE DATABASE Employee;
+
+CREATE TABLE ActorsList(
+ID int PRIMARY KEY,
+Name varchar(20),
+Age int
+);
+
+Entities of this Table is Actors.
+Attributes of this Table is ID,Name & Age.
